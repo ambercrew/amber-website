@@ -1,0 +1,21 @@
+/* Wide enough for every label, so naming the visitor's system doesn't move the page. */
+.main {
+  min-width: 272px;
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.more {
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+
+.split {
+  border-radius: var(--mantine-radius-md);
+  box-shadow: 0 14px 30px -14px rgba(168, 97, 7, 0.6);
+}
+
+.note {
+  max-width: 46ch;
+  min-height: 1.55em;
+}

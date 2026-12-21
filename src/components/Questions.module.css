@@ -1,0 +1,9 @@
+.list {
+  max-width: 800px;
+  margin-top: 28px;
+}
+
+.list :global(.mantine-Accordion-item) {
+  background: var(--mantine-color-body);
+  border: 1px solid var(--line);
+}

@@ -1,66 +1,49 @@
-import { Badge, Button, Group, Stack, Text, Title } from "@mantine/core";
-import { DownloadSimple } from "@phosphor-icons/react";
-import { DOWNLOAD_HREF, DISCORD_HREF } from "../constants";
-import { DiscordIcon } from "./icons/DiscordIcon";
+import { Box, Button, Stack, Text, Title } from "@mantine/core";
+import { GITHUB_HREF } from "../constants";
+import main from "../assets/screenshots/main.webp";
+import mainDark from "../assets/screenshots/main-dark.webp";
+import phoneRead from "../assets/screenshots/phone-read.webp";
+import phoneReadDark from "../assets/screenshots/phone-read-dark.webp";
+import { GithubIcon } from "./icons/GithubIcon";
+import { Screenshot } from "./Screenshot";
+import { SmartDownload } from "./SmartDownload";
 import classes from "./Hero.module.css";
 
 export function Hero() {
   return (
-    <Stack align="center" gap="lg" className={classes.hero} ta="center">
-      <Badge
-        variant="light"
-        color="amber"
-        size="lg"
-        radius="xl"
-        tt="uppercase"
-        fw={500}
-      >
-        Free and open source
-      </Badge>
-
-      <Title order={1} className={classes.title}>
-        Distraction-free, minimalist yet{" "}
-        <span className={classes.accent}>powerful</span> incremental learning
-      </Title>
-
-      <Text c="dimmed" className={classes.subtitle}>
-        The easiest way to start incremental reading and master your
-        knowledge.
-      </Text>
-
-      <Group gap="md" mt={6} justify="center">
+    <Box className={classes.hero}>
+      <Stack align="center" gap="lg" ta="center">
+        <Title order={1} className={classes.title}>
+          Remember what you <span className={classes.accent}>read</span>
+        </Title>
+        <Text c="dimmed" className={classes.subtitle}>
+          Amber is a free, open-source app for incremental reading. Keep the best parts of your
+          articles, books and PDFs, turn them into flashcards, and review each one just before
+          you'd forget it.
+        </Text>
+        <SmartDownload />
         <Button
           component="a"
-          href={DOWNLOAD_HREF}
-          size="md"
-          radius="md"
-          leftSection={<DownloadSimple size={18} weight="bold" />}
+          href={GITHUB_HREF}
+          variant="subtle"
+          color="gray"
+          leftSection={<GithubIcon size={17} />}
         >
-          Download Amber
+          View the source on GitHub
         </Button>
-        <Button
-          component="a"
-          href={DISCORD_HREF}
-          variant="default"
-          size="md"
-          radius="md"
-          leftSection={<DiscordIcon size={17} />}
-        >
-          Join the Discord
-        </Button>
-      </Group>
+      </Stack>
 
-      <Group gap={14} c="dimmed" fz="sm" justify="center">
-        <span>Linux</span>
-        <span>·</span>
-        <span>Windows</span>
-        <span>·</span>
-        <span>macOS</span>
-        <span>·</span>
-        <span>iOS</span>
-        <span>·</span>
-        <span>Android</span>
-      </Group>
-    </Stack>
+      <Box className={classes.frame}>
+        <Screenshot
+          light={main}
+          dark={mainDark}
+          alt="An article open in Amber, with the passages extracted from it highlighted in the text"
+          width={2560}
+          height={1600}
+          phone={{ light: phoneRead, dark: phoneReadDark, width: 786, height: 1600 }}
+          priority
+        />
+      </Box>
+    </Box>
   );
 }

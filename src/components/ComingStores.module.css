@@ -1,0 +1,14 @@
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 28px;
+}
+
+/* Reads as unavailable from the dashed outline, so the names can stay legible. */
+.store:disabled {
+  background: transparent;
+  border: 1px dashed var(--line-strong);
+  color: var(--mantine-color-dimmed);
+}

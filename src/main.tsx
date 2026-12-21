@@ -1,13 +1,15 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
+import "@fontsource-variable/noto-sans";
 import "@mantine/core/styles.css";
 import "./global.css";
 import { Root } from "./Root";
+import { pageAt } from "./pages";
 
 const container = document.getElementById("root")!;
 const app = (
   <React.StrictMode>
-    <Root />
+    <Root page={pageAt(location.pathname)} />
   </React.StrictMode>
 );
 

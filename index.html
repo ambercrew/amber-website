@@ -4,14 +4,21 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Amber: Free Incremental Reading &amp; Spaced Repetition App</title>
+    <title>Amber: Remember What You Read | Free Incremental Reading App</title>
     <meta
       name="description"
-      content="Amber is a free, open-source incremental reading app. Import articles, extract what matters, turn it into flashcards and review with FSRS spaced repetition."
+      content="Amber is a free, open-source incremental reading app. Keep the best parts of articles, books and PDFs, turn them into flashcards, and review with FSRS."
     />
     <link rel="canonical" href="%SITE_URL%" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
-    <meta name="theme-color" content="#fbf8f1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f5f3ed" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#191512" media="(prefers-color-scheme: dark)" />
+    <script>
+      // Before the first paint, so a dark page never flashes light. Mantine keeps it in step after.
+      if (matchMedia("(prefers-color-scheme: dark)").matches)
+        document.documentElement.dataset.mantineColorScheme = "dark";
+    </script>
 
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -19,21 +26,21 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Amber" />
     <meta property="og:url" content="%SITE_URL%" />
-    <meta property="og:title" content="Amber: Free Incremental Reading &amp; Spaced Repetition App" />
+    <meta property="og:title" content="Amber: Remember What You Read | Free Incremental Reading App" />
     <meta
       property="og:description"
-      content="Distraction-free, minimalist yet powerful incremental learning. Free and open source for Linux, Windows, macOS, iOS and Android."
+      content="Keep the best parts of what you read, turn them into flashcards, and review each just before you forget it. Free for Windows, macOS, Linux and Android."
     />
     <meta property="og:image" content="%SITE_URL%og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Amber's main view with a document, its extracts and scheduling details" />
+    <meta property="og:image:alt" content="Remember what you read, beside Amber with an article open" />
     <meta property="og:locale" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Amber: Free Incremental Reading &amp; Spaced Repetition App" />
+    <meta name="twitter:title" content="Amber: Remember What You Read | Free Incremental Reading App" />
     <meta
       name="twitter:description"
-      content="Distraction-free, minimalist yet powerful incremental learning. Free and open source."
+      content="Keep the best parts of what you read, turn them into flashcards, and review each just before you forget it."
     />
     <meta name="twitter:image" content="%SITE_URL%og-image.png" />
 
@@ -45,23 +52,17 @@
         "url": "%SITE_URL%",
         "description": "Free, open-source incremental reading and spaced repetition app. Import material, extract what matters, make flashcards and review them with FSRS.",
         "applicationCategory": "EducationalApplication",
-        "operatingSystem": "Linux, Windows, macOS, iOS, Android",
+        "operatingSystem": "Windows, macOS, Linux, Android",
+        "softwareVersion": "%VERSION%",
         "image": "%SITE_URL%og-image.png",
         "screenshot": "%SITE_URL%og-image.png",
         "license": "https://opensource.org/licenses/MIT",
         "isAccessibleForFree": true,
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-        "downloadUrl": "https://github.com/ambercrew/amber/releases",
+        "downloadUrl": "%SITE_URL%#download",
         "sameAs": ["https://github.com/ambercrew/amber", "https://discord.gg/krb7uWTQjt"]
       }
     </script>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
   </head>
   <body>
     <div id="root"></div>

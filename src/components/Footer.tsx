@@ -1,13 +1,14 @@
 import { Anchor, Group, Text } from "@mantine/core";
-import { DownloadSimple } from "@phosphor-icons/react";
+import { DownloadSimple, ShieldCheck } from "@phosphor-icons/react";
 import { GithubIcon } from "./icons/GithubIcon";
-import { DOWNLOAD_HREF, DISCORD_HREF, GITHUB_HREF } from "../constants";
+import { DISCORD_HREF, GITHUB_HREF } from "../constants";
 import { DiscordIcon } from "./icons/DiscordIcon";
 import icon from "../assets/icon.svg";
 import classes from "./Footer.module.css";
 
 const links = [
-  { href: DOWNLOAD_HREF, label: "Download", icon: <DownloadSimple size={16} weight="bold" /> },
+  { href: "/#download", label: "Download", icon: <DownloadSimple size={16} weight="bold" /> },
+  { href: "/privacy/", label: "Privacy", icon: <ShieldCheck size={16} weight="bold" /> },
   { href: DISCORD_HREF, label: "Discord", icon: <DiscordIcon size={16} /> },
   { href: GITHUB_HREF, label: "GitHub", icon: <GithubIcon size={16} /> },
 ];
@@ -18,7 +19,7 @@ export function Footer() {
       <Group gap={10}>
         <img src={icon} alt="" width={22} height={22} />
         <Text fz="sm" c="dimmed">
-          Amber - MIT licensed
+          Amber is free and open source, under the MIT license
         </Text>
       </Group>
 

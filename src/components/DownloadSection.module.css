@@ -1,0 +1,40 @@
+.grid {
+  margin-top: clamp(28px, 4vw, 40px);
+}
+
+.card {
+  background: var(--mantine-color-body);
+  border: 1px solid var(--line-strong);
+}
+
+.card[data-yours] {
+  background: var(--tint);
+  border-color: var(--tint-line);
+}
+
+.format {
+  height: auto;
+  padding-block: 10px;
+}
+
+.format + .format {
+  margin-top: 10px;
+}
+
+.label {
+  display: grid;
+  gap: 2px;
+  text-align: start;
+  white-space: normal;
+  line-height: 1.35;
+}
+
+.extension,
+.hint {
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.badge {
+  flex-shrink: 0;
+}

@@ -1,103 +1,109 @@
-import { Badge, Box, Paper, Stack, Text, Title, ThemeIcon } from "@mantine/core";
+import { SimpleGrid, Text } from "@mantine/core";
 import {
-  LockOpen,
+  ArrowsLeftRight,
+  BookmarkSimple,
+  ChartBar,
+  ClockCounterClockwise,
+  Command,
   FileArrowDown,
-  Devices,
-  CloudArrowUp,
-  type Icon,
+  HardDrives,
+  Image,
+  MagnifyingGlass,
+  MathOperations,
+  Quotes,
+  SlidersHorizontal,
 } from "@phosphor-icons/react";
-import treeDetail from "../assets/screenshots/tree-detail.webp";
+import { Section } from "./Section";
 import classes from "./Features.module.css";
 
-type Feature = { icon: Icon; color: string; title: string; body: string };
-
-const core = {
-  title: "Incremental reading, without the learning curve",
-  body: "Reading, extracts and flashcards live in one prioritized queue, so you always work on what matters most. Keep your existing study habits and move into true incremental reading at your own pace.",
-};
-
-const features: Feature[] = [
-  {
-    icon: LockOpen,
-    color: "orange",
-    title: "100% free & open source",
-    body: "Free in cost and in freedom (MIT licensed). You own your data and can export it anytime.",
-  },
+const features = [
   {
     icon: FileArrowDown,
-    color: "amber",
-    title: "Effortless importing",
-    body: "Import PDFs, ePubs, web content and more straight from your device in seconds.",
+    title: "Imports what you already read",
+    body: "PDF, EPUB, Word, Markdown, HTML and text files, and web pages.",
   },
   {
-    icon: Devices,
-    color: "orange",
-    title: "Multiplatform ready",
-    body: "Runs on your phone, tablet or computer: Linux, Windows, macOS, iOS and Android.",
+    icon: ChartBar,
+    title: "See your progress",
+    body: "Today's study time, a year of activity and a forecast of what's coming due.",
   },
   {
-    icon: CloudArrowUp,
-    color: "amber",
-    title: "Cloud sync",
-    body: "Back up your library and sync progress, extracts and cards across devices.",
+    icon: BookmarkSimple,
+    title: "Never lose your place",
+    body: "Amber remembers where you stopped, and marks let you jump between spots.",
+  },
+  {
+    icon: ArrowsLeftRight,
+    title: "Works with Anki",
+    body: "Import decks, or sync cards and reviews both ways on your computer.",
+  },
+  {
+    icon: Image,
+    title: "Image occlusion",
+    body: "Cover the labels on a diagram and get one card for each.",
+  },
+  {
+    icon: MathOperations,
+    title: "Math, code and tables",
+    body: "Equations, highlighted code and tables work in your texts and on your cards.",
+  },
+  {
+    icon: Quotes,
+    title: "Sources kept for you",
+    body: "Every extract and card knows the book, article or page it came from.",
+  },
+  {
+    icon: SlidersHorizontal,
+    title: "Study profiles",
+    body: "Give each subject its own retention goal, daily limit and reading pace.",
+  },
+  {
+    icon: MagnifyingGlass,
+    title: "Search everything",
+    body: "Find any phrase in your texts and cards, and save the searches you repeat.",
+  },
+  {
+    icon: Command,
+    title: "Quick from the keyboard",
+    body: "A command palette and shortcuts cover reading, extracting and reviewing.",
+  },
+  {
+    icon: ClockCounterClockwise,
+    title: "Room for mistakes",
+    body: "Automatic backups, and a trash that keeps deleted items for as long as you choose.",
+  },
+  {
+    icon: HardDrives,
+    title: "Your library is yours",
+    body: "It lives in a database on your device and works offline. Sign in only if you want to sync.",
   },
 ];
 
 export function Features() {
   return (
-    <Box component="section" id="features" className={classes.section}>
-      <Box className={classes.inner}>
-        <Stack align="flex-start" gap="md">
-          <Badge variant="light" color="amber" size="lg" radius="xl" fw={600}>
-            Features
-          </Badge>
-          <Title order={2} className={classes.heading}>
-            Everything you need. Nothing in your way.
-          </Title>
-          <Text c="dimmed" className={classes.subheading}>
-            Whether you're importing massive PDFs, creating flashcards, or just
-            building better study habits, Amber adapts to you.
-          </Text>
-        </Stack>
-
-        <div className={classes.grid}>
-          <Paper p="xl" radius="md" className={`${classes.card} ${classes.core}`}>
-            <Stack gap="md">
-              <Text fw={650} className={classes.coreTitle}>
-                {core.title}
-              </Text>
-              <Text c="dimmed" lh={1.6}>
-                {core.body}
-              </Text>
-            </Stack>
-            <div className={classes.coreShot}>
-              <img
-                src={treeDetail}
-                alt="Amber's element tree: a source with its extracts and a flashcard nested underneath"
-                width={316}
-                height={196}
-                loading="lazy"
-              />
-            </div>
-          </Paper>
-
-          {features.map((feature) => (
-            <Paper key={feature.title} p="lg" radius="md" className={classes.card}>
-              <Stack gap={12}>
-                <ThemeIcon size={38} radius="md" variant="light" color={feature.color}>
-                  <feature.icon size={19} weight="bold" />
-                </ThemeIcon>
-                <Text fw={600} fz="md">
-                  {feature.title}
-                </Text>
-                <Text fz="sm" c="dimmed" lh={1.6}>
-                  {feature.body}
-                </Text>
-              </Stack>
-            </Paper>
-          ))}
-        </div>
-      </Box>
-    </Box>
+    <Section
+      id="features"
+      title="Calm on the surface, serious underneath"
+      lead="The screen stays clear while you read. The rest is there when you reach for it."
+    >
+      <SimpleGrid
+        cols={{ base: 2, sm: 3, lg: 4 }}
+        spacing={{ base: "lg", md: 40 }}
+        verticalSpacing={28}
+        className={classes.grid}
+      >
+        {features.map((feature) => (
+          <div key={feature.title}>
+            <feature.icon size={22} className={classes.icon} />
+            <Text fw={600} mt={8} mb={4}>
+              {feature.title}
+            </Text>
+            <Text c="dimmed" lh={1.5} fz="sm">
+              {feature.body}
+            </Text>
+          </div>
+        ))}
+      </SimpleGrid>
+    </Section>
   );
 }

@@ -1,30 +1,40 @@
 import { Box } from "@mantine/core";
 import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
-import { ScreenshotShowcase } from "./components/ScreenshotShowcase";
-import { WhyAmber } from "./components/WhyAmber";
 import { HowItWorks } from "./components/HowItWorks";
-import { ExtractSpotlight } from "./components/ExtractSpotlight";
 import { Features } from "./components/Features";
-import { StudyMode } from "./components/StudyMode";
-import { Philosophy } from "./components/Philosophy";
+import { Devices } from "./components/Devices";
+import { Questions } from "./components/Questions";
+import { DownloadSection } from "./components/DownloadSection";
 import { Footer } from "./components/Footer";
+import { NotFound } from "./components/NotFound";
+import { Privacy } from "./components/Privacy";
+import { DownloadProvider } from "./DownloadProvider";
+import type { PageId } from "./pages";
 
-export default function App() {
+export default function App({ page }: { page: PageId }) {
   return (
     <Box bg="var(--mantine-color-body)">
       <Header />
       <main>
-        <Hero />
-        <ScreenshotShowcase />
-        <WhyAmber />
-        <HowItWorks />
-        <ExtractSpotlight />
-        <Features />
-        <StudyMode />
-        <Philosophy />
+        {page === "home" && <Home />}
+        {page === "privacy" && <Privacy />}
+        {page === "notFound" && <NotFound />}
       </main>
       <Footer />
     </Box>
+  );
+}
+
+function Home() {
+  return (
+    <DownloadProvider>
+      <Hero />
+      <HowItWorks />
+      <Features />
+      <Devices />
+      <DownloadSection />
+      <Questions />
+    </DownloadProvider>
   );
 }

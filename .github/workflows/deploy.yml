@@ -30,6 +30,9 @@ jobs:
 
       - name: Build
         run: npm run build
+        env:
+          # Looks up the app's latest release; without a token GitHub may rate limit it.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Publish to release branch
         uses: peaceiris/actions-gh-pages@v4

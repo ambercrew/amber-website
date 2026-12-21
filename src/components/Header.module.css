@@ -7,7 +7,7 @@
   justify-content: space-between;
   gap: 24px;
   padding: 16px clamp(20px, 4vw, 56px);
-  border-bottom: 1px solid var(--mantine-color-gray-2);
+  border-bottom: 1px solid var(--line);
   background: light-dark(
     rgba(244, 242, 236, 0.92),
     rgba(24, 21, 16, 0.92)
@@ -37,7 +37,7 @@
 
 .link:hover,
 .link[data-active] {
-  color: var(--mantine-color-amber-7);
+  color: var(--accent);
 }
 
 .drawerLink {
@@ -45,5 +45,5 @@
 }
 
 .drawerLink[data-active] {
-  color: var(--mantine-color-amber-7);
+  color: var(--accent);
 }

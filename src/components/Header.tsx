@@ -4,15 +4,14 @@ import { useDisclosure, useHeadroom } from "@mantine/hooks";
 import { DownloadSimple } from "@phosphor-icons/react";
 import { GithubIcon } from "./icons/GithubIcon";
 import { DiscordIcon } from "./icons/DiscordIcon";
-import { DISCORD_HREF, DOWNLOAD_HREF, GITHUB_HREF } from "../constants";
+import { DISCORD_HREF, GITHUB_HREF } from "../constants";
 import icon from "../assets/icon.svg";
 import classes from "./Header.module.css";
 
 const sections = [
-  { id: "why", label: "Why Amber" },
   { id: "how", label: "How it works" },
   { id: "features", label: "Features" },
-  { id: "philosophy", label: "Philosophy" },
+  { id: "questions", label: "Questions" },
 ];
 
 function useActiveSection() {
@@ -50,7 +49,7 @@ export function Header() {
       className={classes.header}
       data-hidden={(!pinned && !opened) || undefined}
     >
-      <Anchor href="#" underline="never" c="inherit">
+      <Anchor href="/#top" underline="never" c="inherit">
         <Group gap={10}>
           <img src={icon} alt="" width={26} height={26} />
           <span className={classes.logo}>Amber</span>
@@ -61,7 +60,7 @@ export function Header() {
         {sections.map((section) => (
           <Anchor
             key={section.id}
-            href={`#${section.id}`}
+            href={`/#${section.id}`}
             underline="never"
             className={classes.link}
             data-active={active === section.id || undefined}
@@ -95,7 +94,7 @@ export function Header() {
         </Group>
         <Button
           component="a"
-          href={DOWNLOAD_HREF}
+          href="/#download"
           radius="md"
           leftSection={<DownloadSimple size={16} weight="bold" />}
         >
@@ -124,7 +123,7 @@ export function Header() {
             {sections.map((section) => (
               <Anchor
                 key={section.id}
-                href={`#${section.id}`}
+                href={`/#${section.id}`}
                 onClick={close}
                 underline="never"
                 fw={500}
@@ -162,7 +161,7 @@ export function Header() {
             </Button>
             <Button
               component="a"
-              href={DOWNLOAD_HREF}
+              href="/#download"
               onClick={close}
               radius="md"
               leftSection={<DownloadSimple size={16} weight="bold" />}

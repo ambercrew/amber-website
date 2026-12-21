@@ -1,0 +1,36 @@
+.section {
+  padding: clamp(44px, 5.5vw, 72px) clamp(20px, 4vw, 56px);
+  background: var(--mantine-color-body);
+  border-top: 1px solid var(--line);
+}
+
+.section[data-tinted] {
+  background: var(--sidebar-bg);
+
+  /* Dimmed gray-6 is only 4.7:1 on this grey; gray-7 brings it to 6:1. */
+  @mixin light {
+    --mantine-color-dimmed: var(--mantine-color-gray-7);
+  }
+}
+
+.inner {
+  max-width: var(--content-max);
+  margin: 0 auto;
+}
+
+.heading {
+  margin: 0;
+  max-width: 24ch;
+  font-size: clamp(28px, 3.6vw, 40px);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.lead {
+  margin: 12px 0 0;
+  max-width: 60ch;
+  font-size: 17px;
+  line-height: 1.6;
+  text-wrap: pretty;
+}

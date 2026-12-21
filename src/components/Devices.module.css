@@ -1,0 +1,75 @@
+/* The one dark band on the page, in the app's own dark colours. */
+.section {
+  overflow: hidden;
+  padding: 0 clamp(20px, 4vw, 56px);
+  background: var(--mantine-color-dark-8);
+  color: #f4f2ec;
+}
+
+.inner {
+  display: grid;
+  gap: 40px;
+  align-items: center;
+  max-width: var(--content-max);
+  margin: 0 auto;
+}
+
+.copy {
+  padding-top: clamp(44px, 5.5vw, 72px);
+}
+
+.heading {
+  margin: 0;
+  max-width: 16ch;
+  font-size: clamp(28px, 3.6vw, 40px);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.lead {
+  margin-top: 16px;
+  max-width: 48ch;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--mantine-color-dark-0);
+}
+
+/* The phones run off the bottom of the band. */
+.phones {
+  display: flex;
+  justify-content: center;
+  gap: clamp(16px, 3vw, 32px);
+  height: clamp(350px, 38vw, 480px);
+}
+
+.phones picture {
+  width: min(44%, 230px);
+}
+
+.phones img {
+  display: block;
+  width: 100%;
+  height: max-content;
+  border: 7px solid #090807;
+  border-radius: 32px;
+  outline: 1px solid var(--mantine-color-dark-4);
+}
+
+.phones picture:first-child img {
+  margin-top: 64px;
+}
+
+.phones picture:last-child img {
+  margin-top: 28px;
+}
+
+@media (min-width: $mantine-breakpoint-md) {
+  .inner {
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+  }
+
+  .copy {
+    padding-bottom: clamp(44px, 5.5vw, 72px);
+  }
+}

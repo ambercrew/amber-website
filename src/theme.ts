@@ -115,8 +115,8 @@ export const theme = createTheme({
   primaryShade: { light: 6, dark: 6 },
   autoContrast: true,
   defaultRadius: "md",
-  fontFamily: '"Noto Sans", system-ui, sans-serif',
-  fontFamilyMonospace: '"JetBrains Mono", monospace',
+  fontFamily: '"Noto Sans Variable", system-ui, sans-serif',
+  fontFamilyMonospace: "ui-monospace, monospace",
 
   components: {
     // Search-match marks sit on top of amber-washed selected rows, so they
@@ -183,16 +183,24 @@ const lightVariantColors = Object.fromEntries(
   ),
 );
 
+// The app's own filled amber (shade 6) gives white text only 3.2:1; shade 7 gives 4.8:1.
+const filledAmber = {
+  "--mantine-color-amber-filled": "var(--mantine-color-amber-7)",
+  "--mantine-color-amber-filled-hover": "var(--mantine-color-amber-8)",
+};
+
 export const cssVariablesResolver: CSSVariablesResolver = () => ({
   variables: {
     "--selection-bg": "var(--mantine-color-blue-8)",
     "--selection-color": "var(--mantine-color-white)",
   },
   light: {
+    ...filledAmber,
     "--mantine-color-body": lighten("var(--mantine-color-gray-0)", 0.8),
     "--sidebar-bg": lighten("var(--mantine-color-gray-0)", 0.1),
   },
   dark: {
+    ...filledAmber,
     "--mantine-color-body": "var(--mantine-color-dark-7)",
     "--sidebar-bg": "var(--mantine-color-dark-8)",
 

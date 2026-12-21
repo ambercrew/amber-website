@@ -1,25 +1,67 @@
 .hero {
-  padding: clamp(56px, 7vw, 84px) clamp(20px, 4vw, 56px) 0;
+  padding: clamp(40px, 5.5vw, 72px) clamp(20px, 4vw, 56px) clamp(44px, 5vw, 64px);
+  background: radial-gradient(
+    ellipse 70% 55% at 50% 45%,
+    var(--glow),
+    transparent
+  );
 }
 
 .title {
   margin: 0;
-  max-width: 20ch;
-  font-size: clamp(36px, 4.6vw, 56px);
-  line-height: 1.08;
-  letter-spacing: -0.025em;
+  font-size: clamp(40px, 6.4vw, 76px);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
   font-weight: 700;
   text-wrap: balance;
 }
 
+/* The app's own highlight: what an extract looks like in the text. */
 .accent {
-  color: var(--mantine-color-amber-6);
+  padding: 0 0.1em;
+  margin: 0 -0.06em;
+  background: linear-gradient(
+    transparent 12%,
+    var(--highlight) 12%,
+    var(--highlight) 92%,
+    transparent 92%
+  );
 }
 
 .subtitle {
-  margin: 4px 0 8px;
-  max-width: 50ch;
-  font-size: clamp(17px, 1.6vw, 21px);
+  max-width: 56ch;
+  font-size: clamp(17px, 1.5vw, 20px);
   line-height: 1.55;
   text-wrap: pretty;
+}
+
+.frame {
+  overflow: hidden;
+  max-width: 1080px;
+  margin: clamp(28px, 4vw, 44px) auto 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--mantine-radius-lg);
+  box-shadow: var(--shot-shadow);
+}
+
+.frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* A phone, running off the bottom of the section. */
+@media (max-width: 35.99em) {
+  .hero {
+    padding-bottom: 0;
+  }
+
+  .frame {
+    max-width: 280px;
+    max-height: 420px;
+    border: 7px solid #090807;
+    border-bottom: 0;
+    border-radius: 34px 34px 0 0;
+    box-shadow: none;
+  }
 }
