@@ -116,7 +116,7 @@ const H = {
  get_card_review: a => review(a.cardId), get_card_scheduling: a => ({ review: review(a.cardId), profile }), get_learning_asset_review: a => laReview(a.elementId), preview_next_learning_asset: () => iso(5),
  list_study_profiles: () => [profile], get_effective_study_profile: () => ({ profile, source: "default", inheritedFrom: null }), get_fuzz_factor: () => .05,
  get_home_statistics: activity, get_reviewed_today_count: () => 61,
- list_bibliographical_sources: () => [source], get_bibliographical_source: () => source, list_saved_searches: () => [], search_tags: () => [], get_trash: () => [], list_ai_prompts: () => [],
+ list_bibliographical_sources: () => [source], get_bibliographical_source: () => source, list_saved_queries: () => [], search_tags: () => [], get_trash: () => [], list_ai_prompts: () => [],
  get_all_ai_chats_sorted_by_date_desc: () => [],
  get_anki_sync_status: () => ({ isSignedIn: false }), is_card_synced_from_anki: () => false, is_store_installed: () => true, list_system_fonts: () => [],
  get_priority_position_for_new_element: () => ({ position: 3, total: 19 }), get_priority_queue_size: () => 19, get_priority_neighbors: () => ({ before: null, after: null }), register_card_review: a => ({ review: a.review, leeched: false, suspended: false }),
