@@ -6,7 +6,7 @@ import classes from "./Privacy.module.css";
 type Block = string | string[];
 
 // The same policy as the app's docs/LEGAL.md, which its sign-up screen links to: change both together.
-const updated = "December 21, 2026";
+const updated = "December 23, 2026";
 
 const intro =
   "This privacy policy explains how Amber (\"we,\" \"us,\" or \"our\") collects, uses, and protects your personal data in compliance with regulations like the EU General Data Protection Regulation (GDPR). It covers the Amber app, its sync service and this website, amberapp.dev.";
@@ -61,7 +61,7 @@ const sections: { title: string; blocks: Block[] }[] = [
     blocks: [
       "Some features send data from your device straight to another service, not through us. That service's own privacy policy then applies. All but the update check happen only when you use them:",
       [
-        "**AI features** send your question and the text it concerns to the provider you choose: OpenAI, Google Gemini or OpenRouter, with your own API key. With Ollama, they go to the Ollama server you run. You can turn AI off in the settings.",
+        "**AI features** send what you write to them, the text it concerns and, in the chat, the name and source of the item you have open (and its text, if it's a card) to the provider you choose: OpenAI, Google Gemini or OpenRouter, with your own API key. With Ollama, they go to the Ollama server you run. You can turn AI off in the settings.",
         "**Importing a link** downloads that page and its images from the site it's on.",
         "**Anki sync** talks to Anki on the same computer.",
         "**Checking for updates** happens by itself on a computer, and asks GitHub for the latest version.",
