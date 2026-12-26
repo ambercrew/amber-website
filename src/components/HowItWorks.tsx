@@ -7,10 +7,10 @@ import read from "../assets/screenshots/read.webp";
 import readDark from "../assets/screenshots/read-dark.webp";
 import extract from "../assets/screenshots/extract.webp";
 import extractDark from "../assets/screenshots/extract-dark.webp";
-import cards from "../assets/screenshots/cards.webp";
-import cardsDark from "../assets/screenshots/cards-dark.webp";
-import review from "../assets/screenshots/review.webp";
-import reviewDark from "../assets/screenshots/review-dark.webp";
+import cards from "../assets/screenshots/close-cards.webp";
+import cardsDark from "../assets/screenshots/close-cards-dark.webp";
+import review from "../assets/screenshots/close-review.webp";
+import reviewDark from "../assets/screenshots/close-review-dark.webp";
 import { Screenshot } from "./Screenshot";
 import { Section } from "./Section";
 import classes from "./HowItWorks.module.css";
@@ -77,9 +77,9 @@ const steps = [
     ],
     light: cards,
     dark: cardsDark,
-    alt: "A phrase selected in an extract with the menu to turn it into a card, and the cards already made from it in the sidebar",
-    width: 2000,
-    height: 1200,
+    alt: "The last words of a sentence selected, with a menu below them: Extract, Collect, Cloze, AI context and AI cards",
+    width: 1232,
+    height: 660,
   },
   {
     id: "review",
@@ -94,8 +94,8 @@ const steps = [
     light: review,
     dark: reviewDark,
     alt: "Amber's study queue with nine items due, beside a card with its answer shown and the Again, Hard, Good and Easy buttons",
-    width: 2000,
-    height: 1200,
+    width: 1600,
+    height: 1160,
   },
 ];
 

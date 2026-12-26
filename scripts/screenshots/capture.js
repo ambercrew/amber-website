@@ -59,6 +59,21 @@ const select = async (page, text) => {
   await page.mouse.up();
 };
 
+const chat = (name) => ({
+  path: article,
+  cfg: { chat: name, storage: { "aside.open-tab": "ai" } },
+  size: [900, 760],
+  act: async (page) => {
+    await hideSidebar(page);
+    await page.getByLabel("Toggle right sidebar").click();
+    await page.waitForTimeout(800);
+    await page.locator("aside input").first().click();
+    await page.getByRole("option", { name: "Why spacing works" }).click();
+    await page.waitForTimeout(600);
+    await page.evaluate(() => document.activeElement?.blur());
+  },
+});
+
 /**
  * One entry per file in src/assets/screenshots, each taken in light and dark. `clip` crops, in CSS
  * pixels; a changed size must be changed where the picture is used too, as width and height there.
@@ -98,7 +113,7 @@ const scenes = {
   extract: {
     path: article,
     size: [780, 1000],
-    clip: { x: 0, y: 310, width: 768, height: 555 },
+    clip: { x: 1, y: 310, width: 768, height: 555 },
     act: async (page) => {
       await hideSidebar(page);
       await select(page, "The best moment to review is just before you would forget");
@@ -122,11 +137,77 @@ const scenes = {
       await page.evaluate(() => document.activeElement?.blur());
     },
   },
+  // Close-ups: parts of the app at about the size they're shown on the page.
+  "close-browser": {
+    path: "/browser",
+    size: [1200, 640],
+    clip: { x: 18, y: 46, width: 1164, height: 382 },
+    act: async (page) => {
+      await hideSidebar(page);
+      for (const name of ["Reviews spread over days", "Reviews [...]", "Forgetting is steepest right after"])
+        await page.getByRole("row", { name }).first().getByRole("checkbox").click();
+      await page.getByRole("button", { name: "Actions (3)" }).click();
+      await page.mouse.move(5, 5);
+    },
+  },
+  "close-ask": { ...chat("ask"), clip: { x: 584, y: 153, width: 312, height: 400 } },
+  "close-draft": { ...chat("card"), clip: { x: 584, y: 153, width: 312, height: 400 } },
+  "close-cards": {
+    path: "/extract/ex-spacing",
+    size: [640, 480],
+    clip: { x: 12, y: 60, width: 616, height: 330 },
+    act: (page) => select(page, "crammed into one sitting"),
+  },
+  "close-review": {
+    path: article,
+    size: [800, 580],
+    act: async (page) => {
+      await page.getByRole("tab", { name: /^Priority queue/ }).click();
+      await showAnswer(page);
+      await page.mouse.move(500, 420);
+      await page.evaluate(() => document.activeElement?.blur());
+    },
+  },
+  "close-writing": {
+    path: article,
+    cfg: { recall: true, noAi: true, readBlock: 7 },
+    size: [760, 900],
+    clip: { x: 10, y: 86, width: 736, height: 592 },
+    act: async (page) => {
+      const box = page.getByPlaceholder(/^Click here and the text hides/);
+      await box.scrollIntoViewIfNeeded();
+      await box.click();
+      await page.keyboard.type(
+        "Reading a book once is like his list of syllables: most of it fades. Highlighting doesn't fix that, because",
+      );
+    },
+  },
+  "close-recall": {
+    path: article,
+    cfg: { recall: true, recalled: true },
+    size: [420, 900],
+    clip: { x: 44, y: 341, width: 332, height: 426 },
+    act: async (page) => {
+      await page.getByText("You have the main idea").scrollIntoViewIfNeeded();
+    },
+  },
+  "close-image": {
+    path: "/card/card-earth",
+    cfg: { extraCards: true },
+    size: [640, 560],
+    clip: { x: 12, y: 60, width: 612, height: 432 },
+  },
+  "close-math": {
+    path: "/card/card-bayes",
+    cfg: { extraCards: true },
+    size: [600, 640],
+    clip: { x: 12, y: 60, width: 572, height: 404 },
+  },
   "phone-read": { path: article, cfg: { os: "android" }, context: phone },
   // Shorter, so the whole phone, with its grade buttons, fits its section.
   "phone-study": {
     path: article,
-    cfg: { os: "android" },
+    cfg: { os: "android", extraCards: true },
     context: { ...phone, viewport: { width: 393, height: 700 } },
     act: showAnswer,
   },

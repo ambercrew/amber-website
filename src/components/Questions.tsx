@@ -24,6 +24,11 @@ const questions = [
       "No. Amber can sync with Anki on your computer, so cards you make while reading can still be reviewed there.",
   },
   {
+    question: "Do I need AI to use Amber?",
+    answer:
+      "No. It's an extra you can turn off in the settings. If you want it, use Ollama on your own computer, or your own key for OpenAI, Gemini or OpenRouter.",
+  },
+  {
     question: "Is there an iPhone or iPad app?",
     answer: "It's coming. For now, Amber runs on Windows, macOS, Linux and Android.",
   },

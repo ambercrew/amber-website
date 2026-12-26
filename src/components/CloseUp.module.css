@@ -1,0 +1,55 @@
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.closeUp {
+  min-width: 0;
+  margin: 0;
+}
+
+.frame {
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--mantine-radius-md);
+}
+
+.frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.caption {
+  margin-top: 14px;
+  max-width: 75ch;
+  color: var(--mantine-color-dimmed);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.caption strong {
+  display: block;
+  color: var(--mantine-color-text);
+  font-weight: 600;
+}
+
+@media (min-width: $mantine-breakpoint-sm) {
+  .row {
+    flex-direction: row;
+  }
+
+  .closeUp {
+    flex-basis: 0;
+  }
+}
+
+/* A wide picture shows its start at a readable size. */
+@media (max-width: 47.99em) {
+  .frame img {
+    min-height: var(--phone-height);
+    object-fit: cover;
+    object-position: left top;
+  }
+}

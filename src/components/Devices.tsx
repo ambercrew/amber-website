@@ -39,7 +39,7 @@ export function Devices() {
           <Screenshot
             light={phoneStudy}
             dark={phoneStudyDark}
-            alt="A flashcard being graded in Amber on a phone"
+            alt="A diagram card with one label uncovered in Amber on a phone, above the buttons to grade it"
             width={786}
             height={1400}
           />

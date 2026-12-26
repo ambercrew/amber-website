@@ -2,6 +2,7 @@ import { Box } from "@mantine/core";
 import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
 import { HowItWorks } from "./components/HowItWorks";
+import { Recall } from "./components/Recall";
 import { Features } from "./components/Features";
 import { Devices } from "./components/Devices";
 import { Questions } from "./components/Questions";
@@ -31,6 +32,7 @@ function Home() {
     <DownloadProvider>
       <Hero />
       <HowItWorks />
+      <Recall />
       <Features />
       <Devices />
       <DownloadSection />

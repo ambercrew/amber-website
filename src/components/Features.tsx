@@ -1,109 +1,156 @@
-import { SimpleGrid, Text } from "@mantine/core";
+import { Title } from "@mantine/core";
 import {
+  ArrowCounterClockwise,
   ArrowsLeftRight,
-  BookmarkSimple,
+  CalendarDots,
   ChartBar,
-  ClockCounterClockwise,
   Command,
   FileArrowDown,
   HardDrives,
-  Image,
-  MagnifyingGlass,
-  MathOperations,
-  Quotes,
   SlidersHorizontal,
 } from "@phosphor-icons/react";
+import ask from "../assets/screenshots/close-ask.webp";
+import askDark from "../assets/screenshots/close-ask-dark.webp";
+import browser from "../assets/screenshots/close-browser.webp";
+import browserDark from "../assets/screenshots/close-browser-dark.webp";
+import draft from "../assets/screenshots/close-draft.webp";
+import draftDark from "../assets/screenshots/close-draft-dark.webp";
+import image from "../assets/screenshots/close-image.webp";
+import imageDark from "../assets/screenshots/close-image-dark.webp";
+import math from "../assets/screenshots/close-math.webp";
+import mathDark from "../assets/screenshots/close-math-dark.webp";
+import { CloseUp, CloseUpRow } from "./CloseUp";
+import type { CloseUpProps } from "./CloseUp";
 import { Section } from "./Section";
 import classes from "./Features.module.css";
 
-const features = [
+const browsing: CloseUpProps = {
+  title: "Keep a big library in order",
+  caption:
+    "Find things by tag, due date, priority or a phrase in the text. Then study just those, or change them all at once.",
+  light: browser,
+  dark: browserDark,
+  alt: "Extracts and cards tagged memory listed by priority, with three selected and a menu of what to do with them",
+  width: 2328,
+  height: 764,
+  phoneHeight: 300,
+};
+
+const assisting: CloseUpProps[] = [
+  {
+    title: "Draft a card",
+    caption: "You see it before it's saved. Approve it, edit it, or say what to change.",
+    light: draft,
+    dark: draftDark,
+    alt: "The AI asks to create a card, with buttons to reject or approve it",
+    width: 624,
+    height: 800,
+  },
+  {
+    title: "Ask your library",
+    caption: "It searches the texts and cards you've saved, and links to the passages it finds.",
+    light: ask,
+    dark: askDark,
+    alt: "The AI answers a question with links to three saved extracts",
+    width: 624,
+    height: 800,
+  },
+];
+
+const cardTypes: CloseUpProps[] = [
+  {
+    title: "Cards from pictures",
+    caption: "Cover the labels on a diagram or map, and each one becomes a card.",
+    light: image,
+    dark: imageDark,
+    alt: "A diagram of the Earth's layers with its labels covered, except the one just answered",
+    width: 1224,
+    height: 864,
+  },
+  {
+    title: "Cards with math and code",
+    caption: "Equations, highlighted code and tables work on your cards and in your texts.",
+    light: math,
+    dark: mathDark,
+    alt: "A card about Bayes' theorem with an equation and two lines of Python",
+    width: 1144,
+    height: 808,
+  },
+];
+
+const more = [
+  {
+    icon: ArrowsLeftRight,
+    title: "Syncs with Anki",
+    body: "Cards and reviews go both ways, on your computer.",
+  },
   {
     icon: FileArrowDown,
-    title: "Imports what you already read",
-    body: "PDF, EPUB, Word, Markdown, HTML and text files, and web pages.",
+    title: "Opens your files",
+    body: "PDF, EPUB, Word, Markdown, HTML and text, and Anki decks.",
+  },
+  {
+    icon: SlidersHorizontal,
+    title: "A plan for each subject",
+    body: "Set how well you want to remember it, and how many new cards a day.",
+  },
+  {
+    icon: CalendarDots,
+    title: "Catch up after a break",
+    body: "Spread what's due over the coming days, most important first.",
   },
   {
     icon: ChartBar,
     title: "See your progress",
-    body: "Today's study time, a year of activity and a forecast of what's coming due.",
-  },
-  {
-    icon: BookmarkSimple,
-    title: "Never lose your place",
-    body: "Amber remembers where you stopped, and marks let you jump between spots.",
-  },
-  {
-    icon: ArrowsLeftRight,
-    title: "Works with Anki",
-    body: "Import decks, or sync cards and reviews both ways on your computer.",
-  },
-  {
-    icon: Image,
-    title: "Image occlusion",
-    body: "Cover the labels on a diagram and get one card for each.",
-  },
-  {
-    icon: MathOperations,
-    title: "Math, code and tables",
-    body: "Equations, highlighted code and tables work in your texts and on your cards.",
-  },
-  {
-    icon: Quotes,
-    title: "Sources kept for you",
-    body: "Every extract and card knows the book, article or page it came from.",
-  },
-  {
-    icon: SlidersHorizontal,
-    title: "Study profiles",
-    body: "Give each subject its own retention goal, daily limit and reading pace.",
-  },
-  {
-    icon: MagnifyingGlass,
-    title: "Search everything",
-    body: "Find any phrase in your texts and cards, and save the searches you repeat.",
+    body: "Today's study time, a year of activity and what's coming due.",
   },
   {
     icon: Command,
-    title: "Quick from the keyboard",
-    body: "A command palette and shortcuts cover reading, extracting and reviewing.",
+    title: "Works from the keyboard",
+    body: "Shortcuts for reading, extracting and reviewing, and a command palette.",
   },
   {
-    icon: ClockCounterClockwise,
-    title: "Room for mistakes",
-    body: "Automatic backups, and a trash that keeps deleted items for as long as you choose.",
+    icon: ArrowCounterClockwise,
+    title: "Hard to lose anything",
+    body: "Undo an extract, restore from the trash, and get automatic backups.",
   },
   {
     icon: HardDrives,
-    title: "Your library is yours",
-    body: "It lives in a database on your device and works offline. Sign in only if you want to sync.",
+    title: "Works offline",
+    body: "Your library is one database on your own device.",
   },
 ];
 
 export function Features() {
   return (
-    <Section
-      id="features"
-      title="Calm on the surface, serious underneath"
-      lead="The screen stays clear while you read. The rest is there when you reach for it."
-    >
-      <SimpleGrid
-        cols={{ base: 2, sm: 3, lg: 4 }}
-        spacing={{ base: "lg", md: 40 }}
-        verticalSpacing={28}
-        className={classes.grid}
-      >
-        {features.map((feature) => (
-          <div key={feature.title}>
-            <feature.icon size={22} className={classes.icon} />
-            <Text fw={600} mt={8} mb={4}>
-              {feature.title}
-            </Text>
-            <Text c="dimmed" lh={1.5} fz="sm">
-              {feature.body}
-            </Text>
+    <Section id="features" title="A closer look">
+      <div className={classes.rows}>
+        <CloseUpRow closeUps={cardTypes} />
+        <div className={classes.ai}>
+          <div className={classes.intro}>
+            <Title order={3} className={classes.title}>
+              AI that works from what you've read
+            </Title>
+            <p>
+              It's optional, and it changes nothing without asking. Run it on your own computer with
+              Ollama, or use your key for OpenAI, Gemini or OpenRouter.
+            </p>
           </div>
+          <CloseUpRow closeUps={assisting} />
+        </div>
+        <CloseUp {...browsing} />
+      </div>
+      <ul className={classes.more}>
+        {more.map(({ icon: Icon, title, body }) => (
+          <li key={title}>
+            <Icon size={26} weight="duotone" className={classes.icon} />
+            <div>
+              <strong>{title}</strong>
+              {body}
+            </div>
+          </li>
         ))}
-      </SimpleGrid>
+      </ul>
     </Section>
   );
 }

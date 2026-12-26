@@ -1,7 +1,95 @@
-.grid {
-  margin-top: clamp(32px, 4vw, 48px);
+.rows {
+  display: grid;
+  gap: clamp(36px, 4.5vw, 56px);
+  margin-top: 28px;
+}
+
+.ai {
+  padding: clamp(20px, 3.4vw, 44px);
+  background: var(--tint);
+  border-radius: var(--mantine-radius-lg);
+
+  /* Dimmed gray-6 is too light on the tint. */
+  @mixin light {
+    --mantine-color-dimmed: var(--mantine-color-gray-7);
+  }
+}
+
+.intro {
+  display: grid;
+  gap: 12px 48px;
+  margin-bottom: 32px;
+}
+
+.intro p {
+  margin: 0;
+  color: var(--mantine-color-dimmed);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.title {
+  font-size: clamp(24px, 2.8vw, 34px);
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.more {
+  display: grid;
+  gap: 28px 40px;
+  margin: clamp(40px, 5vw, 64px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.more strong {
+  display: block;
+  color: var(--mantine-color-text);
+  font-weight: 600;
+}
+
+.more li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 14px;
+  color: var(--mantine-color-dimmed);
+  font-size: 15px;
+  line-height: 1.5;
 }
 
 .icon {
   color: var(--accent);
+}
+
+@media (min-width: $mantine-breakpoint-sm) {
+  .intro {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+
+  .more {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* With two tall pictures, the text goes beside them. */
+@media (min-width: $mantine-breakpoint-md) {
+  .ai {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 48px;
+    align-items: center;
+  }
+
+  .ai .intro {
+    grid-template-columns: 1fr;
+    margin: 0;
+  }
+}
+
+@media (min-width: $mantine-breakpoint-lg) {
+  .more {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }

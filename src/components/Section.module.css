@@ -20,7 +20,6 @@
 
 .heading {
   margin: 0;
-  max-width: 24ch;
   font-size: clamp(28px, 3.6vw, 40px);
   line-height: 1.12;
   letter-spacing: -0.02em;
@@ -29,7 +28,7 @@
 
 .lead {
   margin: 12px 0 0;
-  max-width: 60ch;
+  max-width: 75ch;
   font-size: 17px;
   line-height: 1.6;
   text-wrap: pretty;
