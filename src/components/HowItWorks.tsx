@@ -57,7 +57,7 @@ const steps = [
     points: [
       "Collect several passages into one extract",
       "Capture a figure from a PDF as an image",
-      "Leave the rest of the text behind",
+      "Trim it closer to the idea each time it comes up",
     ],
     light: extract,
     dark: extractDark,
@@ -68,12 +68,12 @@ const steps = [
   {
     id: "cards",
     name: "Make cards",
-    title: "Turn it into a card in seconds",
+    title: "Turn it into a card in two steps",
     body: "Select the words you want to remember and press Cloze. They're hidden when the card comes up, and the rest of the sentence is your question.",
     points: [
       "Or write a question and answer of your own",
       "Cover parts of a picture to learn diagrams and maps",
-      "Want a head start? AI can draft cards for you to approve",
+      "Or ask the AI tutor to draft one for you to approve",
     ],
     light: cards,
     dark: cardsDark,
@@ -84,7 +84,7 @@ const steps = [
   {
     id: "review",
     name: "Review",
-    title: "Review what matters most, first",
+    title: "One queue for everything you're learning",
     body: "Each day, one queue holds the texts, extracts and cards that are due, ordered by priority. If you run out of time, it's mostly the small stuff that waits.",
     points: [
       "FSRS brings each card back just before you'd forget it",
@@ -114,7 +114,7 @@ export function HowItWorks() {
       id="how"
       tinted
       title="From first read to long-term memory"
-      lead="Incremental reading means working through many texts in small sessions, and keeping what matters from each. Follow one article through Amber."
+      lead="You read an article, and a month later most of it is gone. With incremental reading, you work through many texts in small sessions, and meet the best parts again before you forget them. Follow one article through Amber."
     >
       <Tabs value={step} onChange={setStep} variant="pills" radius="xl" className={classes.tabs}>
         <Tabs.List ref={listRef} aria-label="Steps">

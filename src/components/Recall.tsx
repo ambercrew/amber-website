@@ -19,7 +19,7 @@ const recalling: CloseUpProps[] = [
   },
   {
     title: "See what slipped",
-    caption: "Compare with the text yourself, or let AI point to the passages.",
+    caption: "Compare with the text yourself, or let the AI tutor point to the passages.",
     light: recall,
     dark: recallDark,
     alt: "AI feedback on a recall: one point covered and one not quite right, each with a quote from the text",

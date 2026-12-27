@@ -129,10 +129,11 @@ export function Features() {
         <div className={classes.ai}>
           <div className={classes.intro}>
             <Title order={3} className={classes.title}>
-              AI that works from what you've read
+              An AI tutor that knows your material
             </Title>
             <p>
-              It's optional, and it changes nothing without asking. Run it on your own computer with
+              Stuck on a paragraph? Ask it to explain. It reads the text you have open, searches what
+              you've saved, and changes nothing without asking. Run it on your own computer with
               Ollama, or use your key for OpenAI, Gemini or OpenRouter.
             </p>
           </div>

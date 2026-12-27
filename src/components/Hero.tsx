@@ -17,9 +17,8 @@ export function Hero() {
           Remember what you <span className={classes.accent}>read</span>
         </Title>
         <Text c="dimmed" className={classes.subtitle}>
-          Amber is a free, open-source app for incremental reading. Keep the best parts of your
-          articles, books and PDFs, turn them into flashcards, and review each one just before
-          you'd forget it.
+          Turn books, articles and PDFs into knowledge you keep. Amber is a free, open-source app
+          that shows you what to read next, and what to review before you forget it.
         </Text>
         <SmartDownload />
         <Button

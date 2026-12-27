@@ -11,7 +11,7 @@ export const pages: Record<PageId, Page> = {
     path: "",
     title: "Amber: Remember What You Read | Free Incremental Reading App",
     description:
-      "Amber is a free, open-source incremental reading app. Keep the best parts of articles, books and PDFs, turn them into flashcards, and review with FSRS.",
+      "Turn books, articles and PDFs into knowledge you keep. Amber is a free, open-source incremental reading app that shows you what to read and review next.",
   },
   privacy: {
     path: "privacy/",

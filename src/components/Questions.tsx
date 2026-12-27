@@ -26,7 +26,7 @@ const questions = [
   {
     question: "Do I need AI to use Amber?",
     answer:
-      "No. It's an extra you can turn off in the settings. If you want it, use Ollama on your own computer, or your own key for OpenAI, Gemini or OpenRouter.",
+      "No. Everything else works without it, and you can turn it off in the settings. To use the AI tutor, set up Ollama on your own computer, or add your own key for OpenAI, Gemini or OpenRouter.",
   },
   {
     question: "Is there an iPhone or iPad app?",
