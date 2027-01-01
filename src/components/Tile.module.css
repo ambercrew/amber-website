@@ -1,0 +1,26 @@
+.tile {
+  min-width: 0;
+  padding: clamp(18px, 2vw, 24px);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--mantine-radius-lg);
+  background: var(--mantine-color-body);
+}
+
+.title {
+  font-size: 20px;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.body {
+  max-width: 68ch;
+  margin: 6px 0 0;
+  color: var(--mantine-color-dimmed);
+  font-size: 15px;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.content {
+  margin-top: 16px;
+}

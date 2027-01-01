@@ -7,6 +7,12 @@
   );
 }
 
+.eyebrow {
+  text-wrap: balance;
+  color: var(--accent);
+  font-weight: 600;
+}
+
 .title {
   margin: 0;
   font-size: clamp(40px, 6.4vw, 76px);

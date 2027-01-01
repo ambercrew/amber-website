@@ -1,0 +1,169 @@
+.intro {
+  padding: clamp(48px, 6vw, 80px) 20px 0;
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+
+.intro h2 {
+  max-width: 27ch;
+  margin: 0 auto;
+}
+
+.intro p {
+  max-width: none;
+}
+
+.band {
+  padding: 0 clamp(20px, 4vw, 56px);
+  border-top: 1px solid var(--line);
+}
+
+/* The intro leads into the first step. */
+.intro + .band {
+  border-top: 0;
+}
+
+.band:nth-of-type(even) {
+  background: var(--sidebar-bg);
+
+  /* Dimmed gray-6 is only 4.7:1 on this grey; gray-7 brings it to 6:1. */
+  @mixin light {
+    --mantine-color-dimmed: var(--mantine-color-gray-7);
+  }
+}
+
+.step {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: clamp(44px, 5vw, 68px) 0;
+}
+
+.number {
+  display: grid;
+  float: left;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-right: 12px;
+  border-radius: 50%;
+  background: var(--mantine-color-amber-filled);
+  color: var(--mantine-color-white);
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.name {
+  margin: 0 0 8px;
+  color: var(--accent);
+  font-weight: 600;
+  line-height: 44px;
+}
+
+.row {
+  display: grid;
+  gap: 28px;
+  align-items: start;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.more {
+  max-width: 68ch;
+  margin: 16px 0 0;
+}
+
+.picture,
+.frame,
+.recallPictures picture {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--mantine-radius-md);
+}
+
+.picture {
+  border-radius: var(--mantine-radius-lg);
+  box-shadow: var(--shot-shadow);
+}
+
+.picture img,
+.frame img,
+.recallPictures img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.recall {
+  margin-top: 32px;
+}
+
+.recallPictures {
+  display: grid;
+  gap: 20px;
+  align-items: start;
+}
+
+.cards {
+  display: grid;
+  gap: 24px;
+  margin-top: 28px;
+}
+
+/* Side by side once each is wide enough to read: the widths give both the same height. */
+@media (min-width: $mantine-breakpoint-sm) {
+  .recallPictures {
+    grid-template-columns: 1.612fr 1fr;
+  }
+}
+
+@media (min-width: $mantine-breakpoint-md) {
+  .step {
+    position: relative;
+    padding-left: 76px;
+  }
+
+  /* One line down the side joins the steps. */
+  .step::before {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 21px;
+    width: 2px;
+    background: var(--tint-line);
+    opacity: 0.6;
+    content: "";
+  }
+
+  .band:first-of-type .step::before {
+    top: 80px;
+  }
+
+  .band:last-of-type .step::before {
+    bottom: auto;
+    height: 80px;
+  }
+
+  .number {
+    position: absolute;
+    left: 0;
+    float: none;
+    margin: 0;
+  }
+
+  .row {
+    grid-template-columns: 5fr 7fr;
+    gap: clamp(36px, 4vw, 56px);
+  }
+
+  .cards {
+    grid-template-columns: 19fr 10fr;
+    grid-template-rows: auto 1fr;
+  }
+
+  .cards > :first-child {
+    grid-row: span 2;
+  }
+}

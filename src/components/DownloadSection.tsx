@@ -14,7 +14,7 @@ export function DownloadSection() {
   const ordered = [...platforms].sort(
     (a, b) => Number(b.id === device.platform) - Number(a.id === device.platform),
   );
-  const released = new Date(release.publishedAt).toLocaleDateString("en-GB", {
+  const released = new Date(release.publishedAt).toLocaleDateString("en-US", {
     day: "numeric",
     month: "long",
     year: "numeric",

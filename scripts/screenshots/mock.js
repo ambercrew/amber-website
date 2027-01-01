@@ -3,11 +3,21 @@
 // is printed by capture.js.
 (() => {
 const cfg = window.__SHOT__ || {};
-const now = Date.now(), DAY = 864e5;
+const DAY = 864e5;
+// The clock runs from the last November 12, so Home's year of activity is nearly full whenever this is run.
+const RealDate = Date, start = new RealDate(new RealDate().getFullYear(), 10, 12, 14);
+if (start > new RealDate()) start.setFullYear(start.getFullYear() - 1);
+const shift = start - RealDate.now();
+window.Date = class extends RealDate {
+ constructor(...args) { if (args.length) super(...args); else super(RealDate.now() + shift); }
+ static now() { return RealDate.now() + shift; }
+};
+const now = Date.now();
 const iso = d => new Date(now + d * DAY).toISOString();
 const la = id => ({ type: "learningAsset", id }), ex = id => ({ type: "extract", id }),
   card = id => ({ type: "card", id }), folder = id => ({ type: "folder", id });
-const hl = (id, t) => `<mark data-highlight-id="${id}" data-highlight-color="yellow">${t}</mark>`;
+// `cfg.unsaved` is a passage not extracted yet, close to the top as the figure is left out.
+const hl = (id, t) => cfg.unsaved === id ? t : `<mark data-highlight-id="${id}" data-highlight-color="yellow">${t}</mark>`;
 
 const curve = (() => {
   const W = 1360, H = 520, x0 = 90, y0 = 440, w = 1200, h = 370;
@@ -32,7 +42,7 @@ const earth = (() => {
   return "data:image/svg+xml;base64," + btoa(`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500"><rect width="800" height="500" fill="${bg}"/>${ring(215, crust)}${ring(200, mantle)}${ring(120, outer)}${ring(52, inner)}${label(93, 65, "Crust")}${label(110, 140, "Mantle")}${label(80, 215, "Outer core")}${label(10, 290, "Inner core")}</svg>`);
 })();
 const mask = (id, y) => ({ kind: "rect", id, x: .745, y: (y - 26) / 500, width: .215, height: .104, rotation: 0, fill: "#f5cb5f", groupId: null });
-const occlusion = { id: "occ-1", name: "Layers of the Earth", imageAssetId: "earth", imageWidth: 800, imageHeight: 500, mode: "hideAllGuessOne", shapes: [mask("crust", 65), mask("mantle", 140), mask("outer", 215), mask("inner", 290)] };
+const occlusion = { id: "occ-1", name: "Layers of the Earth", imageAssetId: "earth", imageWidth: 800, imageHeight: 500, mode: "hideAllGuessOne", shapes: [mask("crust", 65), mask("mantle", 140), mask("outer", 215), mask("inner", 290)].filter(() => !cfg.uncovered) };
 const occlusionText = () => JSON.stringify({ root: { type: "root", version: 1, direction: null, format: "", indent: 0, children: [{ type: "paragraph", version: 1, direction: null, format: "", indent: 0, textFormat: 0, textStyle: "", children: [{ type: "image", version: 1, src: earth, altText: "The layers of the Earth", occlusionId: "occ-1", occlusionTarget: { targetKey: "outer", revealed: false } }] }] } });
 const equation = async tex => (await import("/src/components/Editor/plugins/EquationPlugin/equationElement.ts")).createEquationElement(document, tex, true).outerHTML;
 
@@ -40,7 +50,7 @@ const article = [
 `<h1>Why we forget, and what to do about it</h1>
 <p>In 1885 the psychologist Hermann Ebbinghaus published a curious experiment with a single subject: himself. He memorized long lists of meaningless syllables, waited, and measured how much effort it took to learn them again.</p>
 <p>${hl("ex-curve", "Forgetting is steepest right after learning. Most of what will be lost goes within the first days, and whatever survives that drop fades far more slowly.")} Plotted over time, it gives the famous <strong>forgetting curve</strong>.</p>
-<p><img src="${curve}" alt="The forgetting curve, flattened by reviews" ${cfg.os?"":`width="680" height="260"`}></p>
+${cfg.unsaved ? "" : `<p><img src="${curve}" alt="The forgetting curve, flattened by reviews" ${cfg.os?"":`width="680" height="260"`}></p>`}
 <h2>The spacing effect</h2>
 <p>The same experiments held better news. ${hl("ex-spacing", "Reviews spread over days are worth far more than the same number of reviews crammed into one sitting.")} Each well-timed review flattens the curve, so the next one can wait longer.</p>
 <p>The best moment to review is just before you would forget: early enough that you can still recall it, late enough that recalling takes some effort. That effort is not a sign of failure. It is what makes the memory stronger.</p>
@@ -56,6 +66,11 @@ const article = [
 const docs = {
  "la-forget": article,
  "la-cell": [`<h1>How cells make energy</h1><p>Cells store usable energy in ATP.</p>`],
+};
+// A web page as the app's own importer leaves it.
+const imported = async page => {
+ const { extractHtml } = await import("/src/features/Import/html/extract.ts"), { normalize } = await import("/src/features/Import/normalize/index.ts");
+ return normalize(extractHtml(page).html, { baseUrl: null });
 };
 const extractHtml = {
  "ex-again": `<p>To keep an idea you have to meet it again, and be made to retrieve it.</p>`,
@@ -84,6 +99,7 @@ const tree = [
  N(folder("f-hist"), "History of science", [N(la("la-hist"), "The longitude problem", [N(ex("ex-h"), "Harrison's sea clock")])]),
  N(folder("f-code"), "Rust, the hard parts", [N(la("la-rust"), "Ownership and borrowing", [N(card("card-r"), "What does a move do?")])]),
  N(folder("f-lang"), "Spanish", [N(card("card-es"), "madrugar")]),
+ ...(cfg.webPage ? [N(la("la-tides"), "Why the sea rises twice a day")] : []),
  ...(cfg.extraCards ? [N(card("card-earth"), "Layers of the Earth"), N(card("card-bayes"), "Bayes' theorem")] : []),
 ];
 const flat = {}; (function walk(ns, p) { ns.forEach(n => { flat[n.elementId.id] = { ...n, parent: p }; walk(n.kids, n.elementId); }); })(tree, null);
@@ -103,7 +119,11 @@ const activity = () => { const out = [], fc = []; let s = 7; const rnd = () => (
  const y = new Date().getFullYear(), d = new Date(y, 0, 1, 12), t = new Date();
  for (; d.getFullYear() === y; d.setDate(d.getDate() + 1)) { const date = `${y}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; const p = d / 1 - new Date(y, 0, 1); const ramp = .35 + .65 * p / (365 * DAY); const r = rnd(), q = rnd();
   if (d <= t) { if (r > .13) { const reviews = Math.round((12 + 62 * q) * ramp); out.push({ date, reviews, durationMs: reviews * 14000 }); } } else fc.push({ date, reviews: Math.round(10 + 25 * q) }); }
- return { learningAssetCount: 4, extractCount: 11, cardCount: 46, todayStudyDurationMs: 27 * 60e3, dailyActivity: out, dailyForecast: fc }; };
+ return { learningAssetCount: 4, extractCount: 11, cardCount: 46, todayStudyDurationMs: 27 * 60e3, studyHabit: habit(out, t), dailyActivity: out, dailyForecast: fc }; };
+const habit = (days, today) => { let longest = 0, streak = 0, last = 0;
+ for (const { date } of days) { const day = Math.round(Date.parse(date) / DAY); streak = day === last + 1 ? streak + 1 : 1; last = day; longest = Math.max(longest, streak); }
+ const first = Math.round(Date.parse(days[0].date) / DAY);
+ return { daysStudiedPercent: Math.round(days.length / (Math.floor(today / DAY) - first + 1) * 100), longestStreakDays: longest, currentStreakDays: streak }; };
 
 
 let conv; const lex = async html => { conv ??= import("/src/components/Editor/lexicalJsonConversion.ts"); return (await conv).htmlToLexicalJson(html); };
@@ -135,15 +155,11 @@ const field = (label, name, text) => `<approval-field data-label="${label}" data
 const cardArgs = { front: "When is the best moment to review something?", back: "Just before you'd forget it. Recalling it then takes effort, which makes the memory stronger." };
 const message = (n, content, more = {}) => ({ id: `m${n}`, createdDate: iso(-.01), chatId: "chat-1", content, contextSnippets: [], ...more });
 const chats = {
- ask: [
-  message(1, { type: "human", value: "What have I saved about why spacing works?" }),
-  message(2, { type: "toolCall", value: { id: "t1", name: "search_library", arguments: {} } }),
-  message(3, { type: "toolResult", value: { id: "t1", text: "" } }),
-  message(4, { type: "assistant", value: `Three of your extracts say it's the **effort**:\n\n- ${ref(ex("ex-again"))}: retrieving an idea is what keeps it.\n- ${ref(ex("ex-dp"))}: what comes easily teaches little.\n- ${ref(ex("ex-curve"))}: a little fading is what makes a review work.` }),
- ],
- card: [
-  message(1, { type: "human", value: "Make a card about when to review" }),
-  message(5, { type: "toolCall", value: { id: "t2", name: "create_card", arguments: cardArgs, approval: { context: null, status: "pending" } } }, { toolLocation: la("la-forget"), approvalMarkdown: field("Front", "front", cardArgs.front) + field("Back", "back", cardArgs.back), approvalOpenElement: la("la-forget") }),
+ tutor: [
+  message(1, { type: "human", value: "Why wait until I almost forget?" }),
+  message(2, { type: "assistant", value: `Because recalling it then takes **effort**, and the effort is what makes the memory stronger.\n\nYou saved this idea in ${ref(ex("ex-dp"))}.` }),
+  message(3, { type: "human", value: "Make a card about it" }),
+  message(4, { type: "toolCall", value: { id: "t1", name: "create_card", arguments: cardArgs, approval: { context: null, status: "pending" } } }, { toolLocation: la("la-forget"), approvalMarkdown: field("Front", "front", cardArgs.front) + field("Back", "back", cardArgs.back), approvalOpenElement: la("la-forget") }),
  ],
 };
 const recalled = [{ sectionKey: "s3", status: "shown", attempts: [{ finished: true, text: "Reading a book once is like the list of syllables, you forget most of it. Highlighting is a good way to remember.", feedback: { summary: "You have the main idea. One thing is the other way around.", points: [
@@ -159,7 +175,7 @@ const H = {
  get_element_by_id: a => byId(a.elementId), get_element_meta: a => meta(a.elementId), get_element_name: a => flat[a.elementId.id].name, element_exists: () => true,
  get_element_details: a => ({ bibliographicalSource: source, derivedFromName: null, cardReview: a.elementId.type === "card" ? review(a.elementId.id) : null, learningAssetReview: a.elementId.type === "card" ? null : laReview(a.elementId), effectiveProfile: { profile, source: "default", inheritedFrom: null }, profiles: [profile], inheritedProfileName: "Default", priority: { position: 3, total: 19, percentile: 89.47 }, status: "active" }),
  get_learning_asset_split_manifest: a => (docs[a.learningAssetId] || ["<p>…</p>"]).map((h, seq) => ({ seq, charCount: h.length, blockCount: h.includes("spacing") ? 15 : 2 })),
- get_learning_asset_split_content: a => lex((docs[a.dto.learningAssetId] || ["<p>…</p>"])[a.dto.seq]),
+ get_learning_asset_split_content: async a => lex(a.dto.learningAssetId === "la-tides" ? await imported(cfg.webPage) : (docs[a.dto.learningAssetId] || ["<p>…</p>"])[a.dto.seq]),
  get_learning_asset_split_texts: () => [], get_learning_asset_marks: () => [],
  get_learning_asset_headings: () => [{ seq: 0, block: 0, level: 1, text: "Why we forget, and what to do about it" }, { seq: 0, block: 4, level: 2, text: "The spacing effect" }, { seq: 0, block: 7, level: 2, text: "Reading with memory in mind" }, { seq: 0, block: 11, level: 2, text: "Making it a habit" }, { seq: 0, block: 13, level: 2, text: "Where to begin" }],
  find_learning_asset_highlights: () => [], get_recall_sections: () => cfg.recall ? recallSections : [], save_recall_checkpoint: () => null, get_recall_checkpoints: () => cfg.recalled ? recalled : [],

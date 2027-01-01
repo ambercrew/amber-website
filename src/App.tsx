@@ -1,9 +1,9 @@
 import { Box } from "@mantine/core";
 import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
-import { HowItWorks } from "./components/HowItWorks";
-import { Recall } from "./components/Recall";
-import { Features } from "./components/Features";
+import { Steps } from "./components/Steps";
+import { AiTutor } from "./components/AiTutor";
+import { More } from "./components/More";
 import { Devices } from "./components/Devices";
 import { Questions } from "./components/Questions";
 import { DownloadSection } from "./components/DownloadSection";
@@ -31,12 +31,12 @@ function Home() {
   return (
     <DownloadProvider>
       <Hero />
-      <HowItWorks />
-      <Recall />
-      <Features />
+      <Steps />
+      <AiTutor />
+      <More />
       <Devices />
-      <DownloadSection />
       <Questions />
+      <DownloadSection />
     </DownloadProvider>
   );
 }

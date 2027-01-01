@@ -1,0 +1,56 @@
+<!doctype html>
+<!-- An invented news site, for the "before" picture. The "after" is this page through Amber's own importer. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Why the sea rises twice a day</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; }
+      body { font: 15px/1.5 "Noto Sans", sans-serif; color: #222; background: #fff; overflow: hidden; }
+      .promo { padding: 8px; text-align: center; color: #fff; background: #c8102e; font-weight: 700; }
+      .top { display: flex; align-items: center; justify-content: space-between; padding: 12px 20px; border-bottom: 3px solid #17408b; }
+      .top b { font: 800 24px Georgia, serif; }
+      .top span { padding: 6px 12px; color: #fff; background: #17408b; border-radius: 4px; font-size: 13px; }
+      nav { display: flex; gap: 16px; padding: 8px 20px; background: #eef1f6; font-size: 13px; }
+      .banner { margin: 12px 20px; padding: 20px; text-align: center; color: #fff; background: linear-gradient(90deg, #6a11cb, #e0218a); font: 800 24px "Noto Sans", sans-serif; }
+      .banner small, aside small { display: block; font-size: 11px; font-weight: 400; }
+      .columns { display: grid; grid-template-columns: 1fr 210px; gap: 20px; padding: 0 20px; }
+      h1 { margin-bottom: 8px; font: 700 29px/1.15 Georgia, serif; }
+      h2 { margin: 12px 0 6px; }
+      article p { margin-bottom: 11px; }
+      .share { display: flex; gap: 6px; margin-bottom: 12px; }
+      .share button { padding: 4px 10px; border: 0; color: #fff; background: #3b6fd4; border-radius: 3px; font: 12px "Noto Sans", sans-serif; }
+      aside div { margin-bottom: 12px; padding: 14px; text-align: center; background: #ffe45c; font-weight: 800; font-size: 19px; }
+      aside div + div { background: #d7f5dd; font-size: 15px; }
+      .signup { position: fixed; right: 18px; bottom: 138px; width: 270px; padding: 18px; background: #fff; border: 1px solid #bbb; box-shadow: 0 12px 40px #0006; text-align: center; }
+      .signup button, .cookies button { margin-top: 8px; padding: 8px 16px; border: 0; color: #fff; background: #17408b; font-weight: 700; }
+      .cookies { position: fixed; inset: auto 0 0; padding: 16px 20px; color: #fff; background: #20242c; font-size: 14px; }
+      .cookies button + button { background: #59606d; }
+    </style>
+  </head>
+  <body>
+    <div class="promo advertisement">FLASH SALE! 70% OFF EVERYTHING. ENDS TONIGHT</div>
+    <header class="top"><b>Some News Site</b><span>Subscribe</span></header>
+    <nav><a>World</a><a>Money</a><a>Sport</a><a>Science</a><a>Travel</a><a>Food</a><a>Quizzes</a><a>Horoscope</a></nav>
+    <div class="banner advertisement">WIN A DREAM CRUISE<small>Advertisement</small></div>
+    <div class="columns">
+      <article>
+        <h1>Why the sea rises twice a day</h1>
+        <div class="share"><button>Share</button><button>Post</button><button>Send</button><button>Save</button></div>
+        <p>On most coasts the sea comes in and goes out twice a day. The Moon does most of the work. Its gravity pulls a little harder on the side of the Earth that faces it, and a little less on the far side.</p>
+        <p>That difference stretches the oceans into two bulges, one toward the Moon and one away from it. As the Earth turns, a coast passes through both, and each one is a high tide.</p>
+        <h2>Why tides come later each day</h2>
+        <p>While the Earth turns once, the Moon moves on along its orbit. A coast needs about 50 more minutes to catch up with it, so tomorrow's high tide comes later than today's.</p>
+        <h2>The strongest tides</h2>
+        <p>The Sun pulls on the oceans too, with a bit less than half the Moon's effect. At new and full moon the two line up, and the sea rises higher and falls lower than usual. At half moon they work against each other, and the tides are weaker.</p>
+        <p>The shape of the coast matters as well. In a narrow bay the water piles up, and a tide that is hardly noticed on an open island can rise by many meters.</p>
+      </article>
+      <aside class="advertisement">
+        <div>HOT DEALS<br />Phones from 9.99<small>Advertisement</small></div>
+        <div>Most read<br /><small>1. Is your sofa lying to you?</small><small>2. Ten lamps, ranked</small><small>3. The soup everyone regrets</small></div>
+      </aside>
+    </div>
+    <div class="signup newsletter"><b>Don't miss out!</b><p>Get 14 newsletters a week.</p><button>Sign me up</button></div>
+    <div class="cookies cookie-banner">We and our 812 partners value your privacy. Accept cookies to go on reading.<br /><button>Accept all</button> <button>Manage 812 choices</button></div>
+  </body>
+</html>

@@ -26,24 +26,13 @@
   letter-spacing: -0.01em;
 }
 
-.nav {
-  font-size: 14px;
-}
+/* The narrowest phones have no room for the button's icon. */
+@media (max-width: 23.99em) {
+  .header {
+    gap: 8px;
+  }
 
-.link {
-  color: var(--mantine-color-dimmed);
-  transition: color 150ms ease;
-}
-
-.link:hover,
-.link[data-active] {
-  color: var(--accent);
-}
-
-.drawerLink {
-  color: var(--mantine-color-text);
-}
-
-.drawerLink[data-active] {
-  color: var(--accent);
+  .download :global(.mantine-Button-section) {
+    display: none;
+  }
 }

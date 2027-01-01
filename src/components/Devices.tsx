@@ -16,8 +16,7 @@ export function Devices() {
             Read at your desk, review on the bus
           </Title>
           <Text className={classes.lead}>
-            Read, extract and grade cards on your phone as you do on your computer. Sign in on both
-            and your texts, cards and progress follow you.
+            Sign in on both, and your texts, cards and progress follow you.
           </Text>
           <Group gap="lg" mt="xl">
             {platforms.map((platform) => (

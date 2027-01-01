@@ -1,6 +1,6 @@
 /* Wide enough for every label, so naming the visitor's system doesn't move the page. */
 .main {
-  min-width: 272px;
+  min-width: min(272px, 100vw - 96px);
   border-start-end-radius: 0;
   border-end-end-radius: 0;
 }

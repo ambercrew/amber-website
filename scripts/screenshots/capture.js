@@ -15,6 +15,9 @@ const port = 1499;
 const origin = `http://localhost:${port}`;
 const mock = await readFile(new URL("mock.js", import.meta.url), "utf8");
 
+const webPageUrl = new URL("web-page.html", import.meta.url);
+const webPage = await readFile(webPageUrl, "utf8");
+
 const article = "/learningAsset/la-forget";
 const phone = {
   viewport: { width: 393, height: 800 },
@@ -49,30 +52,58 @@ const select = async (page, text) => {
       const range = document.createRange();
       range.setStart(walker.currentNode, start);
       range.setEnd(walker.currentNode, start + text.length);
-      const { left, right, top, height } = range.getBoundingClientRect();
-      return { left: left + 1, right, y: top + height / 2 };
+      // A passage can run over several lines.
+      const rects = [...range.getClientRects()], first = rects[0], last = rects.at(-1);
+      return {
+        from: [first.left + 1, first.top + first.height / 2],
+        to: [last.right, last.top + last.height / 2],
+      };
     }
   }, text);
-  await page.mouse.move(line.left, line.y);
+  // From its end, so the menu opens above it instead of over it.
+  await page.mouse.move(...line.to);
   await page.mouse.down();
-  await page.mouse.move(line.right, line.y, { steps: 8 });
+  await page.mouse.move(...line.from, { steps: 8 });
   await page.mouse.up();
+  // Away from the text, so its scrollbar fades.
+  await page.mouse.move(1, 1);
+  await page.waitForTimeout(1500);
 };
 
-const chat = (name) => ({
+const tutor = {
   path: article,
-  cfg: { chat: name, storage: { "aside.open-tab": "ai" } },
-  size: [900, 760],
+  cfg: { chat: "tutor", storage: { "aside.open-tab": "ai" } },
+  size: [840, 892],
   act: async (page) => {
-    await hideSidebar(page);
     await page.getByLabel("Toggle right sidebar").click();
     await page.waitForTimeout(800);
     await page.locator("aside input").first().click();
     await page.getByRole("option", { name: "Why spacing works" }).click();
     await page.waitForTimeout(600);
-    await page.evaluate(() => document.activeElement?.blur());
+    await page.evaluate(() => {
+      document.activeElement?.blur();
+      const heading = [...document.querySelectorAll("main h2")].find((h) => h.textContent === "The spacing effect");
+      heading.scrollIntoView();
+    });
+    await page.mouse.move(250, 500);
+    await page.mouse.wheel(0, -28);
   },
-});
+};
+
+const writing = {
+  path: article,
+  cfg: { recall: true, noAi: true, readBlock: 7 },
+  act: async (page) => {
+    const box = page.getByPlaceholder(/^Click here and the text hides/);
+    await box.scrollIntoViewIfNeeded();
+    await box.click();
+    await page.keyboard.type(
+      "Reading a book once is like his list of syllables: most of it fades. Highlighting doesn't fix that, because",
+    );
+  },
+};
+
+const passage = "Reviews spread over days are worth far more than the same number of reviews crammed into one sitting.";
 
 /**
  * One entry per file in src/assets/screenshots, each taken in light and dark. `clip` crops, in CSS
@@ -80,44 +111,12 @@ const chat = (name) => ({
  */
 const scenes = {
   main: { path: article, size: [1280, 800], act: expandTree },
-  import: {
-    path: "/folder/f-learn",
-    size: [860, 640],
-    act: async (page) => {
-      await page.keyboard.press("Control+Shift+N");
-      const input = page.getByLabel("Link or content");
-      await input.fill("https://example.com/why-we-forget");
-      await input.press("Enter");
-      await page.locator("input[type=file]").first().setInputFiles([
-        { name: "How We Learn.epub", mimeType: "application/epub+zip", buffer: Buffer.alloc(1) },
-        { name: "Spacing effects, a review.pdf", mimeType: "application/pdf", buffer: Buffer.alloc(1) },
-      ]);
-      await page.waitForTimeout(500);
-      await page.mouse.move(5, 5);
-      await page.evaluate(() => document.activeElement?.blur());
-    },
-  },
-  read: {
-    path: article,
-    cfg: { recall: true, noAi: true, readBlock: 4, storage: { "aside.open-tab": "tableOfContents" } },
-    size: [1040, 760],
-    act: async (page) => {
-      await hideSidebar(page);
-      await page.getByLabel("Toggle right sidebar").click();
-      await page.waitForTimeout(800);
-      await page.getByRole("button", { name: "Expand all" }).click();
-      await page.mouse.move(400, 300);
-      await page.evaluate(() => document.activeElement?.blur());
-    },
-  },
+  // The passage saved here is the one on the card in `cards` and `close-review`.
   extract: {
     path: article,
-    size: [780, 1000],
-    clip: { x: 1, y: 310, width: 768, height: 555 },
-    act: async (page) => {
-      await hideSidebar(page);
-      await select(page, "The best moment to review is just before you would forget");
-    },
+    cfg: { unsaved: "ex-spacing" },
+    size: [1000, 600],
+    act: (page) => select(page, passage),
   },
   cards: {
     path: "/extract/ex-spacing",
@@ -129,15 +128,29 @@ const scenes = {
   },
   review: {
     path: article,
+    cfg: { extraCards: true },
     size: [1000, 600],
     act: async (page) => {
-      await page.getByRole("tab", { name: /^Priority queue/ }).click();
+      await page.getByRole("tab", { name: /^Study queue/ }).click();
       await showAnswer(page);
-      await page.mouse.move(700, 420);
+      await page.mouse.move(1, 1);
+      await page.waitForTimeout(1500);
       await page.evaluate(() => document.activeElement?.blur());
     },
   },
   // Close-ups: parts of the app at about the size they're shown on the page.
+  // So narrow that the sidebars start hidden.
+  // A web page, as it opens once imported.
+  "close-page": { path: "/learningAsset/la-tides", cfg: { noAi: true, webPage }, size: [760, 600] },
+  "close-extract": {
+    path: article,
+    cfg: { unsaved: "ex-spacing" },
+    size: [680, 520],
+    act: (page) => select(page, passage),
+  },
+  "close-read": { path: article, cfg: { noAi: true, readBlock: 4 }, size: [700, 540] },
+  "close-activity": { path: "/", size: [760, 700], clip: { x: 34, y: 401, width: 692, height: 236 } },
+  "close-tutor": tutor,
   "close-browser": {
     path: "/browser",
     size: [1200, 640],
@@ -150,59 +163,64 @@ const scenes = {
       await page.mouse.move(5, 5);
     },
   },
-  "close-ask": { ...chat("ask"), clip: { x: 584, y: 153, width: 312, height: 400 } },
-  "close-draft": { ...chat("card"), clip: { x: 584, y: 153, width: 312, height: 400 } },
-  "close-cards": {
-    path: "/extract/ex-spacing",
-    size: [640, 480],
-    clip: { x: 12, y: 60, width: 616, height: 330 },
-    act: (page) => select(page, "crammed into one sitting"),
-  },
   "close-review": {
     path: article,
     size: [800, 580],
     act: async (page) => {
-      await page.getByRole("tab", { name: /^Priority queue/ }).click();
+      await page.getByRole("tab", { name: /^Study queue/ }).click();
       await showAnswer(page);
       await page.mouse.move(500, 420);
       await page.evaluate(() => document.activeElement?.blur());
     },
   },
   "close-writing": {
-    path: article,
-    cfg: { recall: true, noAi: true, readBlock: 7 },
+    ...writing,
     size: [760, 900],
     clip: { x: 10, y: 86, width: 736, height: 592 },
-    act: async (page) => {
-      const box = page.getByPlaceholder(/^Click here and the text hides/);
-      await box.scrollIntoViewIfNeeded();
-      await box.click();
-      await page.keyboard.type(
-        "Reading a book once is like his list of syllables: most of it fades. Highlighting doesn't fix that, because",
-      );
-    },
   },
+  "phone-writing": { ...writing, size: [420, 900], clip: { x: 10, y: 330, width: 396, height: 525 } },
   "close-recall": {
     path: article,
     cfg: { recall: true, recalled: true },
     size: [420, 900],
-    clip: { x: 44, y: 341, width: 332, height: 426 },
+    clip: { x: 50, y: 346, width: 320, height: 415 },
     act: async (page) => {
       await page.getByText("You have the main idea").scrollIntoViewIfNeeded();
     },
   },
   "close-image": {
     path: "/card/card-earth",
-    cfg: { extraCards: true },
+    // The page covers the labels itself, for visitors to uncover.
+    cfg: { extraCards: true, uncovered: true },
     size: [640, 560],
     clip: { x: 12, y: 60, width: 612, height: 432 },
   },
   "close-math": {
     path: "/card/card-bayes",
     cfg: { extraCards: true },
-    size: [600, 640],
-    clip: { x: 12, y: 60, width: 572, height: 404 },
+    size: [480, 640],
+    clip: { x: 12, y: 60, width: 456, height: 404 },
   },
+  // Shown in place of the close-ups on a phone.
+  "phone-stop": {
+    path: article,
+    cfg: { os: "android", noAi: true, readBlock: 4 },
+    context: { ...phone, viewport: { width: 393, height: 520 } },
+  },
+  "phone-extract": {
+    path: article,
+    cfg: { os: "android", unsaved: "ex-spacing" },
+    context: phone,
+    clip: { x: 0, y: 345, width: 393, height: 385 },
+    act: (page) => select(page, passage),
+  },
+  "phone-review": {
+    path: article,
+    cfg: { os: "android" },
+    context: { ...phone, viewport: { width: 393, height: 520 } },
+    act: showAnswer,
+  },
+  "phone-tutor": { ...tutor, clip: { x: 547, y: 153, width: 293, height: 675 } },
   "phone-read": { path: article, cfg: { os: "android" }, context: phone },
   // Shorter, so the whole phone, with its grade buttons, fits its section.
   "phone-study": {
@@ -232,7 +250,7 @@ async function capture(browser, name, scene, dark) {
   const file = `${name}${dark ? "-dark" : ""}`;
   const context = await browser.newContext({
     deviceScaleFactor: 2,
-    locale: "en-GB",
+    locale: "en-US",
     colorScheme: dark ? "dark" : "light",
     ...(scene.size && { viewport: { width: scene.size[0], height: scene.size[1] } }),
     ...scene.context,
@@ -243,7 +261,7 @@ async function capture(browser, name, scene, dark) {
   // The React devtools script the app's dev server asks for.
   await page.route("http://localhost:8097/**", (route) => route.abort());
   await page.addInitScript(`window.__SHOT__ = ${JSON.stringify({ ...scene.cfg, dark })};\n${mock}`);
-  await page.goto(origin + scene.path);
+  await page.goto(scene.url ?? origin + scene.path);
   await page.locator("header").first().waitFor();
   await page.waitForTimeout(1500);
   await scene.act?.(page);
@@ -287,7 +305,7 @@ try {
 
   const queue = Object.entries(scenes)
     .filter(([name]) => !names.length || names.includes(name))
-    .flatMap(([name, scene]) => [false, true].map((dark) => [name, scene, dark]));
+    .flatMap(([name, scene]) => (scene.url ? [false] : [false, true]).map((dark) => [name, scene, dark]));
   const work = async () => {
     for (let job; (job = queue.shift()); ) await capture(browser, ...job);
   };
